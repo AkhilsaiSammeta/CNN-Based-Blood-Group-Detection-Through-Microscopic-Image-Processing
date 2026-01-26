@@ -1,0 +1,18 @@
+preprocess:
+  target_size: [224, 224]
+  apply_clahe: true
+  clahe_clip: 2.0
+  clahe_grid: [8, 8]
+
+features:
+  hsv_bins: [16, 16, 16]
+  lbp_radius: 2
+  lbp_points: 16
+  lbp_method: uniform
+
+model:
+  model_type: svm
+  svm_c: 2.0
+  svm_gamma: scale
+  rf_estimators: 200
+  rf_max_depth: null

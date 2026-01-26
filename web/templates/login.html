@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - Blood Group Classifier</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; margin: 0; padding: 0; }
+      .container { max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+      article { background: rgba(0,0,0,0.04); padding: 1.25rem; border-radius: 8px; }
+      input, button { font-size: 1rem; padding: .6rem .8rem; border-radius: 6px; border: 1px solid rgba(0,0,0,.2); width: 100%; box-sizing: border-box; }
+      label { display: block; margin: .8rem 0; }
+      button { background: #0a5a89; color: #fff; border: none; cursor: pointer; }
+      h1 { margin-top: 0; }
+      ul { color: #b94a48; }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <article>
+        <h1>Login</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul>
+              {% for category, message in messages %}
+                <li>{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+        <form method="post">
+          <label>Username
+            <input type="text" name="username" placeholder="admin" required />
+          </label>
+          <label>Password
+            <input type="password" name="password" placeholder="admin" required />
+          </label>
+          <button type="submit">Sign in</button>
+        </form>
+      </article>
+    </main>
+  </body>
+</html>
