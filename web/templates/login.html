@@ -3,42 +3,115 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Login - Blood Group Classifier</title>
+    <title>Login - CNN Blood Group Detection</title>
     <style>
-      :root { color-scheme: light dark; }
-      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; margin: 0; padding: 0; }
-      .container { max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
-      article { background: rgba(0,0,0,0.04); padding: 1.25rem; border-radius: 8px; }
-      input, button { font-size: 1rem; padding: .6rem .8rem; border-radius: 6px; border: 1px solid rgba(0,0,0,.2); width: 100%; box-sizing: border-box; }
-      label { display: block; margin: .8rem 0; }
-      button { background: #0a5a89; color: #fff; border: none; cursor: pointer; }
-      h1 { margin-top: 0; }
-      ul { color: #b94a48; }
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans';
+        background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 45%, #415a77 100%);
+        color: #101827;
+      }
+      .wrap { width: min(960px, 94vw); display: grid; grid-template-columns: 1.1fr 1fr; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 22px 60px rgba(0,0,0,.24); }
+      .hero { padding: 2rem; background: radial-gradient(circle at top left, #0a5a89 0%, #09395f 45%, #08263f 100%); color: #ecf5ff; }
+      .hero h1 { margin: 0 0 .75rem 0; font-size: 1.6rem; line-height: 1.25; }
+      .hero p { margin: 0; opacity: .9; line-height: 1.5; }
+
+      .auth { padding: 1.3rem 1.3rem 1.5rem; }
+      .switch { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; background: #eff3f8; border-radius: 999px; padding: .35rem; margin-bottom: 1rem; }
+      .switch a { text-align: center; text-decoration: none; padding: .55rem .6rem; border-radius: 999px; color: #24425f; font-weight: 600; transition: all .28s ease; }
+      .switch a.active { background: #0a5a89; color: #fff; transform: translateY(-1px); box-shadow: 0 8px 18px rgba(10,90,137,.25); }
+
+      .panel { opacity: 0; transform: translateY(8px); animation: fadeIn .4s ease forwards; }
+      @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+
+      .alerts { list-style: none; margin: 0 0 .8rem 0; padding: 0; }
+      .alerts li { padding: .55rem .75rem; border-radius: 8px; margin-bottom: .35rem; background: #ffe8e8; color: #8a1c1c; }
+
+      h2 { margin: .25rem 0 .2rem 0; font-size: 1.25rem; }
+      .hint { margin: 0 0 1rem 0; color: #4a5f75; font-size: .95rem; }
+      label { display: block; margin: .72rem 0; font-size: .92rem; color: #2a445f; font-weight: 600; }
+      input {
+        width: 100%; border: 1px solid #c8d4e0; border-radius: 10px; padding: .72rem .84rem;
+        margin-top: .35rem; font-size: .95rem; outline: none; transition: border-color .22s ease, box-shadow .22s ease;
+      }
+      input:focus { border-color: #0a5a89; box-shadow: 0 0 0 3px rgba(10,90,137,.13); }
+      button {
+        width: 100%; margin-top: .8rem; border: none; border-radius: 10px; padding: .82rem 1rem;
+        background: linear-gradient(90deg, #0a5a89 0%, #1273af 100%);
+        color: #fff; font-size: .98rem; font-weight: 700; cursor: pointer;
+        transition: transform .2s ease, box-shadow .2s ease;
+      }
+      button:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(10,90,137,.22); }
+
+      @media (max-width: 860px) {
+        .wrap { grid-template-columns: 1fr; }
+      }
     </style>
   </head>
   <body>
-    <main class="container">
-      <article>
-        <h1>Login</h1>
+    <main class="wrap">
+      <section class="hero">
+        <h1>CNN-Based Blood Group Detection Through Microscopic Image Processing</h1>
+        <p>Secure access portal for model inference, report generation, and result tracking.</p>
+      </section>
+
+      <section class="auth">
+        <div class="switch">
+          <a href="{{ url_for('login') }}" class="{% if active_tab != 'register' %}active{% endif %}">Login</a>
+          <a href="{{ url_for('register') }}" class="{% if active_tab == 'register' %}active{% endif %}">Register</a>
+        </div>
+
         {% with messages = get_flashed_messages(with_categories=true) %}
           {% if messages %}
-            <ul>
+            <ul class="alerts">
               {% for category, message in messages %}
                 <li>{{ message }}</li>
               {% endfor %}
             </ul>
           {% endif %}
         {% endwith %}
-        <form method="post">
-          <label>Username
-            <input type="text" name="username" placeholder="admin" required />
-          </label>
-          <label>Password
-            <input type="password" name="password" placeholder="admin" required />
-          </label>
-          <button type="submit">Sign in</button>
-        </form>
-      </article>
+
+        {% if active_tab == 'register' %}
+        <div class="panel">
+          <h2>Create account</h2>
+          <p class="hint">Register to save tested details and generate report files.</p>
+          <form method="post" action="{{ url_for('register') }}">
+            <label>Username
+              <input type="text" name="username" placeholder="your_username" required />
+            </label>
+            <label>Email
+              <input type="email" name="email" placeholder="you@example.com" />
+            </label>
+            <label>Password
+              <input type="password" name="password" placeholder="minimum 6 characters" required />
+            </label>
+            <label>Confirm password
+              <input type="password" name="confirm_password" placeholder="repeat password" required />
+            </label>
+            <button type="submit">Create account</button>
+          </form>
+        </div>
+        {% else %}
+        <div class="panel">
+          <h2>Welcome back</h2>
+          <p class="hint">Login to continue to prediction dashboard.</p>
+          <form method="post" action="{{ url_for('login') }}">
+            <label>Username
+              <input type="text" name="username" placeholder="admin" required />
+            </label>
+            <label>Password
+              <input type="password" name="password" placeholder="admin" required />
+            </label>
+            <button type="submit">Sign in</button>
+          </form>
+        </div>
+        {% endif %}
+      </section>
     </main>
   </body>
 </html>

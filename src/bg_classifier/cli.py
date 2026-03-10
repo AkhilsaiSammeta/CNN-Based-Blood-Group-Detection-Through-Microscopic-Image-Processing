@@ -37,7 +37,7 @@ def main():
     p_train.add_argument('--csv', required=True)
     p_train.add_argument('--out', default='artifacts')
     p_train.add_argument('--config', default=None)
-    p_train.add_argument('--model-type', choices=['svm', 'rf'], default='svm')
+    p_train.add_argument('--model-type', choices=['svm', 'rf', 'cnn', 'firefly_svm'], default='svm')
 
     p_eval = sub.add_parser('evaluate', help='Evaluate models on a split of the CSV')
     p_eval.add_argument('--csv', required=True)

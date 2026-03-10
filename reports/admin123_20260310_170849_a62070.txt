@@ -1,0 +1,14 @@
+CNN-Based Blood Group Detection Through Microscopic Image Processing
+================================================================
+Generated (UTC): 2026-03-10T17:08:49.989559
+User: admin123
+Image: BloodImage_00299_b2762d4d.jpg
+
+Prediction
+------------
+Combined: AB Positive
+Shorthand: AB+
+ABO: AB
+Rh: Positive
+ABO confidence: 0.4092
+Rh confidence: 0.7465

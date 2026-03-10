@@ -1,0 +1,14 @@
+CNN-Based Blood Group Detection Through Microscopic Image Processing
+================================================================
+Generated (UTC): 2026-03-10T17:12:41.070426
+User: admin123
+Image: BloodImage_00203_ff14e9e5.jpg
+
+Prediction
+------------
+Combined: O Negative
+Shorthand: O-
+ABO: O
+Rh: Negative
+ABO confidence: 0.9682
+Rh confidence: 0.9330
