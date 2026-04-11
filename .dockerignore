@@ -1,0 +1,32 @@
+# Virtual environments
+.venv
+.venv_docx
+env/
+venv/
+
+# Git
+.git
+.gitignore
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+
+# Datasets and test images
+dataset/
+testing_images_dataset/
+
+# Uploads and temporary states
+web/uploads/*
+!web/uploads/.gitkeep
+dump/
+tmp/
+*.log
+
+# Reports
+reports/*
+!reports/.gitkeep

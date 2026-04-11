@@ -1,0 +1,91 @@
+# Research References for Project Major
+
+## Overview
+This document contains references and notes to assist in writing a research paper based on the "Project Major" workspace. Below is a structured summary of the project components, datasets, and relevant files.
+
+---
+
+## Project Structure
+
+### Key Scripts
+- **check_system.sh**: Script to verify system compatibility.
+- **fix_csv_paths.py**: Adjusts CSV file paths for compatibility.
+- **generate_blood_group_report.py**: Generates reports for blood group classification.
+- **train_new_models.py**: Trains new models for blood group prediction.
+- **run_report.sh**: Shell script to execute report generation.
+- **run_train.sh**: Shell script to initiate training processes.
+- **run_web.sh**: Starts the web application.
+- **setup_ubuntu.sh**: Sets up the environment on Ubuntu systems.
+
+### Datasets
+- **dataset/labels_train.csv**: Main training labels.
+- **dataset/labels_train_balanced.csv**: Balanced training labels.
+- **dataset/images/**: Contains training and testing images.
+- **testing_images_dataset/**: Additional dataset for testing, with annotations and images.
+
+### Models
+- **artifacts/cnn/**: Contains CNN-related artifacts.
+- **artifacts/svm/**: SVM models for ABO and Rh classification.
+- **artifacts/firefly_svm/**: Firefly-optimized SVM models.
+
+### Reports
+- **reports/**: Contains generated reports with timestamps.
+
+### Documentation
+- **README.md**: Main project documentation.
+- **QUICKSTART.txt**: Quick start guide.
+- **dump/**: Contains detailed research notes and legacy artifacts.
+  - **ADVANCED_ALGORITHMS.md**: Notes on advanced algorithms.
+  - **BLOOD_PREDICTION_FROM_SCRATCH.md**: Detailed blood prediction methodology.
+  - **CGI_INTRO_RELATED_WORK_DETAILED.txt**: Related work and CGI introduction.
+  - **PATH_FIX_GPU_TRAINING.md**: GPU training fixes.
+
+### Web Application
+- **web/app.py**: Main application file for the web interface.
+- **web/templates/**: HTML templates for the web app.
+- **web/static/**: Static assets (CSS, JS, etc.).
+
+---
+
+## Suggested Research Topics
+
+1. **Blood Group Classification**
+   - Techniques: SVM, CNN, Firefly Optimization.
+   - Dataset preprocessing and augmentation.
+
+2. **Model Optimization**
+   - Comparison of SVM and CNN performance.
+   - Firefly algorithm for hyperparameter tuning.
+
+3. **Web Application for Classification**
+   - User interface for uploading and classifying blood images.
+   - Backend integration with trained models.
+
+4. **Advanced Algorithms**
+   - Explore advanced algorithms documented in `ADVANCED_ALGORITHMS.md`.
+
+5. **Training and Metrics**
+   - Analyze training metrics in `dump/training_metrics_dnn_2026-02-02.txt`.
+   - Evaluate model performance using `generate_blood_group_report.py`.
+
+---
+
+## References
+
+### Internal Notes
+- **`dump/` folder**: Contains detailed notes and legacy documentation.
+- **`README.md`**: Comprehensive project overview.
+
+### External Links
+- Refer to `YOUTUBE VIDEO LINK.txt` for video references.
+
+---
+
+## Next Steps
+- Review the `dump/` folder for additional insights.
+- Use `train_new_models.py` to experiment with new datasets.
+- Generate reports using `generate_blood_group_report.py` for analysis.
+
+---
+
+This document is a starting point for research and can be expanded as needed.

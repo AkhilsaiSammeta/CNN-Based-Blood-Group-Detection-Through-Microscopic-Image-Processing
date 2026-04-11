@@ -41,7 +41,14 @@ Thumbs.db
 # Project specific
 uploads/
 archive/
+dump/
+reports/
+web/app.db
 
 # Large model files
+cnn_model.h5
 artifacts/*.joblib
 artifacts/**/*.joblib
+
+# Additional local virtual env
+.venv_docx/

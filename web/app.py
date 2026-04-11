@@ -628,8 +628,10 @@ def create_app() -> Flask:
 
 if __name__ == "__main__":
     app = create_app()
-    # For local dev only
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    # Read host and port from environment variables, defaulting to local dev values
+    host = os.environ.get("FLASK_HOST", "127.0.0.1")
+    port = int(os.environ.get("FLASK_PORT", 5000))
+    app.run(host=host, port=port, debug=True)
 
 
 # To run on Ubuntu/Linux: python3 web/app.py

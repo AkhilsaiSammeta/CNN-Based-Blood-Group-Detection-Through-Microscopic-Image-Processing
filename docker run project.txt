@@ -1,0 +1,24 @@
+Here are the exact step-by-step instructions to run your web project from scratch. You can choose to run it either Natively (through Python) or using Docker.
+
+Option 1: The standard Native way (Recommended for local use)
+Open your Terminal.
+Navigate into your project directory by typing (or copying) this command and pressing Enter:
+bash
+cd "/mnt/data/Desktop/Project Major/cse-c/Files"
+Run the web script by typing this exactly and pressing Enter:
+bash
+./run_web.sh
+(Note: Make sure you include the ./ at the beginning!)
+Keep the terminal open. Once it finishes loading, click the link: http://127.0.0.1:5000
+Option 2: The Docker way (Best if you want it containerized)
+Open your Terminal.
+Navigate into your project directory by typing this and pressing Enter:
+bash
+cd "/mnt/data/Desktop/Project Major/cse-c/Files"
+Build your Docker image (you only need to do this step if you changed the code):
+bash
+docker build -t blood-group-classifier .
+Run the container once the build finishes:
+bash
+docker run -p 5000:5000 blood-group-classifier
+Keep the terminal open. Your app will be running containerized at http://127.0.0.1:5000
